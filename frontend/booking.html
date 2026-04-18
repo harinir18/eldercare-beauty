@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Beauty - Book a Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ElderCare Beauty</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card" style="max-width: 600px;">
+            <h2>Book an At-Home Service</h2>
+            <p class="mb-20">Fill out the form below to request a service.</p>
+            
+            <div id="booking-msg" style="margin-bottom: 15px; font-weight: bold; text-align: center;"></div>
+
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="service-select">Select Service</label>
+                    <select id="service-select" required>
+                        <option value="">-- Choose a Service --</option>
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="beautician-select">Choose Beautician</label>
+                    <select id="beautician-select" required>
+                        <option value="">-- Choose a Professional --</option>
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking-date">Date & Time</label>
+                    <input type="datetime-local" id="booking-date" required>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Confirm Booking Request</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

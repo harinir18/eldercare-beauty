@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Beauty - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ElderCare Beauty</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li id="nav-book-link" class="hidden"><a href="booking.html" style="background-color: var(--primary-color); color: white;">Book Service</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container mt-40">
+        <h1 id="welcome-message">Dashboard</h1>
+        
+        <div id="customer-view" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>My Appointments</h2>
+                <a href="booking.html" class="btn">New Booking</a>
+            </div>
+            <div id="customer-bookings" class="grid-container">
+                <!-- Bookings injected here -->
+            </div>
+        </div>
+
+        <div id="beautician-view" class="hidden">
+            <h2>Assigned Services</h2>
+            <div id="beautician-bookings" class="grid-container">
+                <!-- Bookings injected here -->
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

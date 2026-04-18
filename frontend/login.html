@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Beauty - Login / Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ElderCare Beauty</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Forms Wrapper -->
+        <div class="form-card">
+            
+            <!-- Tabs -->
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button type="button" id="tab-login" class="btn" style="flex: 1;" onclick="switchTab('login')">Login</button>
+                <button type="button" id="tab-register" class="btn btn-secondary" style="flex: 1; background-color: #E0E0E0;" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <div id="error-msg" style="color: red; margin-bottom: 15px; font-weight: bold; text-align: center;"></div>
+            <div id="success-msg" style="color: green; margin-bottom: 15px; font-weight: bold; text-align: center;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="hidden">
+                <h2>Create an Account</h2>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-role">I am a...</label>
+                    <select id="reg-role">
+                        <option value="customer">Customer (Booking Services)</option>
+                        <option value="beautician">Beautician (Providing Services)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Register</button>
+            </form>
+
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

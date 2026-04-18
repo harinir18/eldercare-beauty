@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Beauty - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">ElderCare Beauty</a>
+            <ul class="nav-links" id="nav-links">
+                <!-- Injected via JS -->
+            </ul>
+        </div>
+    </header>
+
+    <main class="container text-center mt-40">
+        <h1>Beauty Services,<br>Comfortably At Home</h1>
+        <p class="mt-20" style="font-size: 1.2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+            We connect seniors with trusted, professional beauticians who provide specialized care right in the comfort of your own home.
+        </p>
+        
+        <div class="mt-40">
+            <a href="login.html" class="btn">Get Started Today</a>
+        </div>
+
+        <div class="grid-container mt-40" style="margin-top: 60px;">
+            <div class="card">
+                <h3>Easy Booking</h3>
+                <p class="mt-20">Our simple system makes it extremely easy to view services and pick a time.</p>
+            </div>
+            <div class="card">
+                <h3>Trusted Professionals</h3>
+                <p class="mt-20">All our beauticians are vetted and trained specifically for senior care.</p>
+            </div>
+            <div class="card">
+                <h3>Stress-Free</h3>
+                <p class="mt-20">No need to travel. We bring the salon experience directly to you.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Adjust navigation based on login status
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            const navLinks = document.getElementById('nav-links');
+            
+            if (user) {
+                navLinks.innerHTML = `
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="login.html">Login / Register</a></li>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
